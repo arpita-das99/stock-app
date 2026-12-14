@@ -1,3 +1,4 @@
+import { sendWelcomeEmail } from "../nodemailer";
 import { inngest } from "./client";
 import {NEWS_SUMMARY_EMAIL_PROMPT, PERSONALIZED_WELCOME_EMAIL_PROMPT} from "@/lib/inngest/prompts";
 
@@ -16,7 +17,7 @@ export const sendSignUpEmail = inngest.createFunction(
     );
 
     const response = await step.ai.infer("generate-welcome-intro", {
-      model: step.ai.models.gemini({ model: "gemini-2.5-flash-lite" }),
+      model: step.ai.models.gemini({ model: "gemini-3.5-flash-lite" }),
       body: {
         contents: [
           {
@@ -33,11 +34,11 @@ export const sendSignUpEmail = inngest.createFunction(
         (part && "text" in part ? part.text : null) ||
         "Thanks for joining Signalist. You now have the tools to track markets and make smarter moves.";
 
-    //   const {
-    //     data: { email, name },
-    //   } = event;
+      const {
+        data: { email, name },
+      } = event;
 
-    //   return await sendWelcomeEmail({ email, name, intro: introText });
+      return await sendWelcomeEmail({ email, name, intro: introText });
     });
 
     return {
